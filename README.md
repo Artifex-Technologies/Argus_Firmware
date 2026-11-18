@@ -39,8 +39,8 @@ artifact holds the same files for that commit.
 | --- | --- |
 | **Argus Firmware** | this repo — runs on the Flipper Zero |
 | **[Argus App](https://github.com/Artifex-Technologies/Argus_App)** | desktop control app (qFlipper fork, Qt 6) |
-| **LykanOS** | Arch-based security distro hosting the app and Sarina |
-| **Sarina** | local-model agent that reads captures through Argus App's control API |
+| **[LykanOS](https://github.com/Artifex-Technologies/LykanOS)** | Arch-based security distro hosting the app and Sarina |
+| **[Sarina](https://github.com/Artifex-Technologies/Sarina)** | local-model agent that reads captures through Argus App's control API |
 
 The device stays fully usable from **stock qFlipper** — that is a hard
 requirement. Argus App is the primary client and adds capability on
