@@ -64,7 +64,7 @@ top, but the official flash and update paths must keep working.
 - **Stay current with upstream.** Flipper ships releases regularly; absorbing
   them must stay cheap. This is reconciled with the point above by *adding
   directories rather than editing upstream files* — see
-  [CLAUDE.md](/CLAUDE.md).
+  [docs/DESIGN.md](/docs/DESIGN.md).
 
 ### Hardware
 
@@ -248,8 +248,9 @@ hand.
 
 ## Documentation
 
-- [CLAUDE.md](/CLAUDE.md) — architecture decisions, hardware constraints, and
-  the pitfalls that cost real time
+- [docs/DESIGN.md](/docs/DESIGN.md) — architecture decisions and hardware constraints
+- [CLAUDE.md](/CLAUDE.md) — build, rules and the pitfalls that cost real time
+- [docs/CONTRACTS.md](/docs/CONTRACTS.md) — what the desktop app and other projects rely on
 - [Flipper Build Tool](/documentation/fbt.md) — building, flashing, debugging
 - [Applications](/documentation/AppsOnSDCard.md),
   [Application Manifest](/documentation/AppManifests.md) — developing apps

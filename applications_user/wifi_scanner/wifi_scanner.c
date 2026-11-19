@@ -2,7 +2,7 @@
  * @file wifi_scanner.c
  * Wi-Fi Scanner - nearby networks via an ESP32 Marauder board on GPIO.
  *
- * A first-party Argus app. The Flipper has no Wi-Fi radio (see CLAUDE.md
+ * A first-party Argus app. The Flipper has no Wi-Fi radio (see docs/DESIGN.md
  * "Hardware reality"), so scanning runs on the ESP32-S2 Wi-Fi devboard
  * flashed with ESP32 Marauder. This app is the host side of that UART
  * link: it starts Marauder's `scanall`, parses the output

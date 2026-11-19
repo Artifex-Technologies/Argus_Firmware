@@ -5,7 +5,7 @@
  * A first-party Argus app. The LD2450 tracks up to three people with X/Y
  * position and speed, out to ~6 m across a ~120 degree cone, and reports
  * over UART. That gives a real "where is someone" view, which no radio
- * inside the Flipper can (see CLAUDE.md "Hardware reality"). The sensor
+ * inside the Flipper can (see docs/DESIGN.md "Hardware reality"). The sensor
  * does the tracking; this app is the host side of the link, the same split
  * as every other external module.
  *

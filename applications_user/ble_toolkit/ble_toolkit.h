@@ -5,7 +5,7 @@
  * Everything here goes through the platform's extra-beacon API
  * (furi_hal_bt_extra_beacon_*); this app never touches BLE scanning
  * because the firmware's BLE stack has no observer/central role - see
- * CLAUDE.md "Hardware reality" for why.
+ * docs/DESIGN.md "Hardware reality" for why.
  */
 #pragma once
 

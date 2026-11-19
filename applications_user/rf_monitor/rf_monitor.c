@@ -7,10 +7,10 @@
  *
  *  - It treats the external CC1101 (cc1101_ext) as a first-class radio,
  *    selectable at runtime alongside the internal one, rather than
- *    assuming the internal radio (see CLAUDE.md "External sub-GHz radio").
+ *    assuming the internal radio (see docs/DESIGN.md "Hardware reality").
  *  - It produces a plain RSSI sample stream, which is exactly the kind of
  *    decoded/decimated data the Chymaera OS streaming budget can carry
- *    (see CLAUDE.md "The BLE budget"). The on-screen meter is the local
+ *    (see docs/DESIGN.md "The BLE budget"). The on-screen meter is the local
  *    view of that same stream; wiring it to DataExchange is future work.
  *
  * Radio access goes through the lib/subghz device abstraction so the same
@@ -41,7 +41,7 @@
 #define RF_MON_GRAPH_BOT 62
 
 // RSSI captures land here so the App's capture.pull path can retrieve them
-// (see CLAUDE.md streaming section and Argus_App SARINA_API.md).
+// (see docs/DESIGN.md "Streaming data off the device" and Argus_App SARINA_API.md).
 #define RF_MON_LOG_DIR EXT_PATH("rf_monitor")
 
 // Common ISM / LPD frequencies inside the CC1101's valid bands. Invalid
