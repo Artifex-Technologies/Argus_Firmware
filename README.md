@@ -1,5 +1,7 @@
 # Argus Firmware
 
+[![Argus build](https://github.com/Artifex-Technologies/Argus_Firmware/actions/workflows/argus_build.yml/badge.svg)](https://github.com/Artifex-Technologies/Argus_Firmware/actions/workflows/argus_build.yml)
+
 Custom [Flipper Zero](https://flipper.net) firmware, forked from the
 [official flipperzero-firmware](https://github.com/flipperdevices/flipperzero-firmware).
 
@@ -28,6 +30,11 @@ Each release has:
 Going back to stock firmware is always possible: install the official
 release from qFlipper or [lab.flipper.net](https://lab.flipper.net).
 Your settings, level and pairings survive both ways (see *Installing*).
+
+**How it is tested.** Every push builds the release update package with `fbt` in the `Argus build` workflow and checks
+that the update package and the firmware image came out under the right version name. Flipper's own unit-test and
+updater workflows need their self-hosted runners and a real Flipper, so they stay manual. The release named in *Status*
+below was installed on a real Flipper and checked over the serial console; that section shows what the check read.
 
 Every push to `main` is also built by GitHub Actions
 ([`argus_build.yml`](/.github/workflows/argus_build.yml)); the run's

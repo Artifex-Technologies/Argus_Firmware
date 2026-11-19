@@ -8,6 +8,9 @@ is the current working state — what's shipped, what's in flight, what's next.
 Update PROGRESS.md as work proceeds; it is expected to change every session.
 Add to *this* file only when a decision should outlive the current task.
 
+Plans, owner steps and other internal notes go in `docs/plans/` (private and git-ignored; ask the owner), never in the
+public docs.
+
 ## What this repo is
 
 Argus Firmware is custom firmware for the **Flipper Zero**, forked from
