@@ -5,13 +5,18 @@ name: 'Post-release hooks'
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
 jobs:
   reindex:
     name: 'Post-release hooks'
     runs-on: [self-hosted, FlipperZeroShell]
+    timeout-minutes: 60
     steps:
       - name: 'Checkout code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned by commit
+        with:
+          persist-credentials: false
 
       - name: 'Trigger reindex'
         run: |

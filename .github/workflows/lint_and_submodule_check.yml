@@ -10,16 +10,20 @@ env:
   FBT_TOOLCHAIN_PATH: /runner/_work
   SET_GH_OUTPUT: 1
 
+permissions:
+  contents: read
 jobs:
   lint_sources_check_submodules:
     runs-on: [self-hosted, FlipperZeroShell]
+    timeout-minutes: 60
     steps:
       - name: 'Wipe workspace'
         run: find ./ -mount -maxdepth 1 -exec rm -rf {} \;
 
       - name: 'Checkout code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned by commit
         with:
+          persist-credentials: false
           fetch-depth: 2
           ref: ${{ github.sha }}
 

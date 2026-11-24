@@ -14,6 +14,7 @@ jobs:
   check-secret:
     if: ${{ github.event.pull_request.head.repo.fork == false }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     outputs:
       s3-valid-config: ${{ steps.check.outputs.s3-valid-config }}
 
@@ -30,14 +31,16 @@ jobs:
   doxygen:
     if: ${{ github.event.pull_request.head.repo.fork == false }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     needs: check-secret
     steps:
       - name: 'Wipe workspace'
         run: find ./ -mount -maxdepth 1 -exec rm -rf {} \;
 
       - name: 'Checkout code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned by commit
         with:
+          persist-credentials: false
           submodules: true
           fetch-depth: 1
           ref: ${{ github.event.pull_request.head.sha }}
@@ -55,7 +58,7 @@ jobs:
           python3 scripts/get_env.py "--event_file=${{ github.event_path }}" "--type=$TYPE"
 
       - name: install-doxygen
-        uses: AdarshRawat1/Install-Doxygen@v1.0
+        uses: AdarshRawat1/Install-Doxygen@9d4e4482ddeb8ebe93423b8dbfa2b2bafd815e72 # v1.0, pinned by commit
         with:
           version: "1.12.0"
 
@@ -64,7 +67,7 @@ jobs:
 
       - name: 'Upload documentation'
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' && needs.check-secret.outputs.s3-valid-config == 'true' }}
-        uses: jakejarvis/s3-sync-action@v0.5.1
+        uses: jakejarvis/s3-sync-action@be0c4ab89158cac4278689ebedd8407dd5f35a83 # v0.5.1, pinned by commit
         env:
           AWS_S3_BUCKET: "${{ secrets.FW_DOCS_AWS_BUCKET }}"
           AWS_ACCESS_KEY_ID: "${{ secrets.FW_DOCS_AWS_ACCESS_KEY }}"

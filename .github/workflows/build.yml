@@ -17,6 +17,7 @@ env:
 jobs:
   main:
     runs-on: [self-hosted, FlipperZeroShell]
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -26,8 +27,9 @@ jobs:
         run: find ./ -mount -maxdepth 1 -exec rm -rf {} \;
 
       - name: 'Checkout code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned by commit
         with:
+          persist-credentials: false
           fetch-depth: 1
           ref: ${{ github.event.pull_request.head.sha }}
 
@@ -135,7 +137,7 @@ jobs:
 
       - name: 'Find previous comment'
         if: ${{ !github.event.pull_request.head.repo.fork && matrix.target == env.DEFAULT_TARGET && github.event.pull_request }}
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@3eae4d37986fb5a8592848f6a574fdf654e61f9e # v3 (2026-11-24), pinned by commit
         id: find-comment
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -144,7 +146,7 @@ jobs:
 
       - name: 'Create or update comment'
         if: ${{ !github.event.pull_request.head.repo.fork && matrix.target == env.DEFAULT_TARGET && github.event.pull_request }}
-        uses: peter-evans/create-or-update-comment@v4
+        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4 (2026-11-24), pinned by commit
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}
