@@ -84,7 +84,7 @@ After a push, watch the run for the full commit: `gh run list --commit <sha>`.
 - **Upstream:** merge release tags (`git fetch upstream --tags && git merge <tag>`), never `upstream/dev`, never rebase, and
   update `GitVersion.UPSTREAM_VERSION` in `scripts/version.py` by hand. `upstream` is fetch-only; never push to flipperdevices.
 - **This repo's history was restarted on purpose. Never try to recover it** (below).
-- Push as you go; stage files by explicit path; `git pull --rebase` before pushing.
+- Land work through pull requests: one per finished item, on a branch named after its ID, merged with a merge commit once CI is green (`gh pr merge --merge --delete-branch`); small doc fixes may go straight to main. Stage files by explicit path; `git pull --rebase` before pushing.
 
 ## Contracts
 
