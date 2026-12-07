@@ -1,6 +1,7 @@
 # Argus Firmware
 
 [![Argus build](https://github.com/Artifex-Technologies/Argus_Firmware/actions/workflows/argus_build.yml/badge.svg)](https://github.com/Artifex-Technologies/Argus_Firmware/actions/workflows/argus_build.yml)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 
 Custom [Flipper Zero](https://flipper.net) firmware, forked from the
 [official flipperzero-firmware](https://github.com/flipperdevices/flipperzero-firmware).
@@ -270,8 +271,7 @@ hand.
 - `scripts`             - Supplementary scripts and various python libraries
 - `targets`             - Firmware targets: platform specific code
 
-## License
+## Notices
 
-GNU GPLv3, inherited from upstream flipperzero-firmware. See [LICENSE](/LICENSE).
 Flipper Zero is a trademark of Flipper Devices Inc.; it is used here only to
 say which device this firmware runs on.
