@@ -97,8 +97,9 @@ session outright rather than degrading silently.
 
 ## Status
 
-The current release is **`ARG-1.5.1r2`**, based on Flipper's 1.5.1 release.
-It builds cleanly and installs through qFlipper. Verified on hardware:
+The current release is **`ARG-1.5.1r3`**, based on Flipper's 1.5.1 release.
+It builds cleanly and installs through qFlipper. The revision before it, checked
+on hardware:
 
 ```
 firmware.version     : ARG-1.5.1r2
@@ -107,6 +108,12 @@ firmware.api         : 88.2      (same as upstream, so official catalog apps ins
 radio.alive          : true
 enclave.valid        : true
 ```
+
+`main` is ahead of the releases: it also holds Flipper's development branch up
+to commit `17eb22ca` (2026-12-16, 36 commits since 1.5.1 branched off), which
+brings the firmware API to 88.5. It builds, but it has not been installed on a
+Flipper yet and is in no release. It still calls itself `ARG-1.5.1r3`, like the
+release; `firmware.commit.hash` tells them apart.
 
 ### What's built in
 
@@ -176,7 +183,7 @@ git clone --recursive https://github.com/Artifex-Technologies/Argus_Firmware.git
 DIST_SUFFIX=ARG-1.5.1r2 ./fbt COMPACT=1 DEBUG=0 updater_package   # as the releases are named
 ```
 
-Release artifacts land in `dist/f7-C/`, debug in `dist/f7-D/`. The first
+Release artifacts land in `dist/f7-C/`, debug in `dist/f7-DC/`. The first
 run downloads the toolchain into `toolchain/`.
 
 ## Installing
@@ -222,9 +229,11 @@ info device
 
 `ARG-1.5.1r2` reads as **ARG**, then the upstream Flipper release this is
 based on (**1.5.1**), then our revision of it (**r2**). A revision keeps its
-name while it is being worked on: every build reads `ARG-1.5.1r2` until `r3`
-is tagged. A new upstream release restarts at `r1` (`ARG-1.5.2r1`). To tell
-two builds of the same revision apart, use `firmware.commit.hash`.
+name while it is being worked on: every build reads `ARG-1.5.1r3` until `r4`
+is tagged. A new upstream release restarts at `r1` (`ARG-1.5.2r1`). Commits
+merged from Flipper's development branch have no release number, so they do not
+change the name. To tell two builds of the same revision apart, use
+`firmware.commit.hash`.
 
 ## Staying in sync with upstream
 
@@ -235,11 +244,15 @@ Devices' repositories.
 git remote add upstream https://github.com/flipperdevices/flipperzero-firmware.git
 git remote set-url --push upstream no_push
 git fetch upstream --tags
-git merge 1.5.1          # merge official release tags, not upstream/dev
+git merge upstream/dev   # or a release tag
 ```
 
-Merging release tags keeps the firmware API identical to the stock release,
-so apps from the official catalog keep installing.
+Merged so far: the 1.5.1 release, then the development branch up to `17eb22ca`.
+The firmware API is therefore ahead of the stock release (88.5, stock is 88.2).
+Upstream only added functions in between, so apps built for the stock release
+still load, but a few go wrong until they are built again. **NFC Magic from the
+official catalog crashes the Flipper on it.** Which ones, why, and what to check
+before such a merge is in [docs/DESIGN.md](/docs/DESIGN.md).
 
 This repository's own history was restarted. Upstream's fork point
 (`7f0b6e1c`) is recorded as an ancestor, so merges are ordinary three-way

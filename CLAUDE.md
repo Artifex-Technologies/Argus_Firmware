@@ -4,7 +4,7 @@
 
 Argus Firmware is custom firmware for the **Flipper Zero**, forked from
 the official [flipperzero-firmware](https://github.com/flipperdevices/flipperzero-firmware)
-`dev` branch and now tracking its release tags. It is part of the Artifex
+`dev` branch. It holds the newest release and what `dev` added since. It is part of the Artifex
 ecosystem (called Chymaera in older notes below):
 
 | Repo | Role |
@@ -37,7 +37,7 @@ DIST_SUFFIX=ARG-1.5.1r2 ./fbt -j4 COMPACT=1 DEBUG=0 updater_package             
 ```
 
 `./fbt flash_usb` and `flash_usb_full` push a build to a connected Flipper: never from a session (see Rules). Release
-artifacts land in `dist/f7-C/`, debug in `dist/f7-D/`; the `.tgz` is what qFlipper's "Install from file" accepts. Host tests
+artifacts land in `dist/f7-C/`, debug in `dist/f7-DC/`; the `.tgz` is what qFlipper's "Install from file" accepts. Host tests
 of pure-C drivers live next to them (for example `applications_user/ld2450_radar/test/`).
 
 ### Releases and CI
@@ -81,8 +81,10 @@ After a push, watch the run for the full commit: `gh run list --commit <sha>`.
   deauth or captive portals, brute-forcers, relay attacks, fuzzers, mousejacking); check the licence, that a passive tool does
   not transmit, and every imported symbol against `targets/f7/api_symbols.csv` (`nm -u`); commit the authors' code unmodified
   first (source repo, commit, licence in the message), then our fixes as a separate commit. No duplicates.
-- **Upstream:** merge release tags (`git fetch upstream --tags && git merge <tag>`), never `upstream/dev`, never rebase, and
-  update `GitVersion.UPSTREAM_VERSION` in `scripts/version.py` by hand. `upstream` is fetch-only; never push to flipperdevices.
+- **Upstream:** merge release tags or `upstream/dev` (`git fetch upstream --tags && git merge <tag>`), never rebase. Before
+  `dev`, look for changed structs and enum values that apps compile in (docs/DESIGN.md): the API version does not show them.
+  With a release, update `GitVersion.UPSTREAM_VERSION` in `scripts/version.py` by hand; `dev` has no number and leaves it.
+  Tag a release from `dev` only after a try on my Flipper. `upstream` is fetch-only; never push to flipperdevices.
 - **This repo's history was restarted on purpose. Never try to recover it** (below).
 - Land work through pull requests: one per finished item, on a branch named after its ID, merged with a merge commit once CI is green (`gh pr merge --merge --delete-branch`); small doc fixes may go straight to main. Stage files by explicit path; `git pull --rebase` before pushing.
 
@@ -144,7 +146,7 @@ still that revision, so every build of r1 reads `r1` until `r2` is tagged.
 Use `firmware.commit.hash` to tell builds apart.
 
 The upstream half is the constant `GitVersion.UPSTREAM_VERSION` in
-`scripts/version.py` and **must be updated by hand when merging upstream**. It
+`scripts/version.py` and **must be updated by hand when merging an upstream release**. It
 cannot be derived: Flipper cuts releases on a separate branch, so release tags
 are not ancestors of `dev` (1.4.3 had 261 commits absent from it) and
 `git describe` would report an ancient `0.30.0-rc` instead. Our half comes
@@ -154,8 +156,9 @@ The commit hash is deliberately *not* in the version string — `device_info`
 reports `firmware_commit` separately, and a 128px screen has better uses for
 the space.
 
-**Debug is the default.** `fbt_options.py` sets `DEBUG=1`; a build meant for
-daily use wants `COMPACT=1 DEBUG=0`. Debug binaries are larger and can
+**Debug is the default.** `fbt_options.py` sets `DEBUG=1` (and `COMPACT=1`,
+since upstream's development branch); a build meant for daily use wants
+`COMPACT=1 DEBUG=0`. Debug binaries are larger and can
 compete for flash with a fuller BLE stack.
 
 **qFlipper holds the serial port.** Close the desktop app before `flash_usb`

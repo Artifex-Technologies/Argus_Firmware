@@ -14,7 +14,9 @@ class GitVersion:
     # The upstream release this fork currently tracks. It cannot be derived
     # from git: Flipper cuts releases on a separate branch, so release tags
     # like "1.5.1" are not ancestors of `dev` and `git describe` would report
-    # an ancient 0.x-rc tag instead. Update this when merging upstream.
+    # an ancient 0.x-rc tag instead. Update this when merging a new release.
+    # Commits merged from upstream's development branch (now up to 17eb22ca)
+    # have no version of their own, so they leave this as it is.
     UPSTREAM_VERSION = "1.5.1"
 
     # Our own releases are tagged "ARG-<upstream>r<N>", e.g. "ARG-1.5.1r1".

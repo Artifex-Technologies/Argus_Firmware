@@ -14,7 +14,10 @@ Argus_App's API).
 
 ## The firmware API version and exported symbols (`targets/f7/api_symbols.csv`)
 
-Kept identical to the stock release (API 88.2 on 1.5.1), so official catalog apps and the iOS app keep working.
+API 88.5: the stock release's 88.2 (1.5.1) plus what upstream's development branch added up to `17eb22ca`. Nothing is removed
+and we add nothing of our own, so official catalog apps (the iOS app installs from there too) still load. Loading is not
+working: some need a build made for 88.5, and the catalog's NFC Magic crashes until it has one ([DESIGN.md](DESIGN.md) says
+why and which). The releases up to `ARG-1.5.1r3` have 88.2.
 Used by: Argus_App's app compatibility check (its `argus-tools/data/`, generated from this file with
 `sh argus-tools/data/gen_api_symbols.sh targets/f7/api_symbols.csv`); when the version or the symbols change, Argus_App
 regenerates it.
@@ -28,7 +31,8 @@ on GitHub releases tagged `ARG-<upstream>r<N>`. qFlipper's "Install from file" a
 ## `device_info` and the version string
 
 Over serial (with the desktop app closed): `firmware_version` is `ARG-<upstream>r<N>` (for example `ARG-1.5.1r2`; no `+N`
-suffix, a build in development keeps its revision), `firmware_commit` tells builds apart, `firmware_origin_fork` is `Argus`,
+suffix, a build in development keeps its revision; `<upstream>` is the newest Flipper release merged, also when commits of its
+development branch are merged on top), `firmware_commit` tells builds apart, `firmware_origin_fork` is `Argus`,
 `firmware_origin_git` is this repository. Used by: Sarina's `chymaera-device-info` check, Argus_App (it warns before official
 firmware replaces a fork, from `firmware.origin.fork`).
 

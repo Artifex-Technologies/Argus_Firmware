@@ -31,19 +31,21 @@ pattern: one concern, one commit, explains *why*.
 
 ### The flash budget, and SD-card apps built from this repo
 
-"Capability in the image" has a hard physical limit. Measured 2026-10-24:
-the firmware is ~816 KB and the BLE copro stack starts at `0x080D7000`
-(860 KB), so **real headroom is only ~44 KB**. The build's `.free_flash`
-figure (~227 KB) ignores the copro region and overstates it. That is room
-for one or two more mid-size built-in apps, not a toolset.
+"Capability in the image" has a hard physical limit. Measured 2026-12-22 on
+the release build (`scripts/fwsize.py free <firmware.elf>`): the firmware is
+814 KB and the BLE copro stack starts at `0x080D7000` (860 KB), so **real
+headroom is only 46 KB** (63 KB before upstream's development branch was
+merged). The build's `.free_flash` figure (210 KB) ignores the copro region
+and overstates it. That is room for one or two more mid-size built-in apps,
+not a toolset. Upstream's CI fails a build with less than 8 KB left.
 
 So the bulk of capability ships as **`EXTERNAL` apps (FAPs) built from this
 repo**, not loaded ad hoc. fbt files them under `/ext/apps/<fap_category>/`
 in the update package's resources, and `flash_usb_full` or qFlipper
 installs them with every update. Because they are built against this tree's
-SDK, they always match the firmware's API. Keep the API identical to the
-stock release, so the official catalog and the iOS app keep working
-alongside them.
+SDK, they always match the firmware's API. Keep the API compatible with the
+stock release (same major version, nothing removed), so the official catalog
+and the iOS app keep working alongside them.
 
 Rules for importing third-party apps from the fork firmwares:
 - **Defensive, analysis and own-device tools only.** No jammers, BLE spam
@@ -161,16 +163,43 @@ Do not push to flipperdevices repos — this is our own public fork.
 
 ```bash
 git fetch upstream --tags
-git merge <release tag>    # e.g. 1.5.1. Merge, don't rebase: it keeps the history honest
+git merge upstream/dev     # or a release tag. Merge, don't rebase: it keeps the history honest
 ```
 
-**Merge upstream *release tags*, not `upstream/dev`.** Decided 2026-10-24
-when 1.5.1 came out. Official catalog apps are built against the release's
-API version (`Version` in `targets/f7/api_symbols.csv`), and `dev` runs
-ahead of it: at the time, 1.5.1 was API 88.2 and `dev` was already 88.4.
-Tracking releases keeps the API identical to stock, so catalog apps install,
-and makes `UPSTREAM_VERSION` literally true. Releases fork from `dev`, so
-release-to-release merges stay three-way. 1.5.1 merged with zero conflicts.
+**Merged so far: the 1.5.1 release, then `upstream/dev` up to `17eb22ca`**
+(2026-12-16, 36 commits since 1.5.1 branched off). From 2026-10-24 to
+2026-12-22 only release tags were merged, because official catalog apps are
+built against the release's API version (`Version` in
+`targets/f7/api_symbols.csv`) and `dev` runs ahead of it: 1.5.1 is API 88.2,
+`dev` is now 88.5. Upstream's crash and memory fixes land on `dev` first. The
+price is that some installed apps break without a word: the loader only
+compares the major version, and the catalog offers the same 568 apps, all
+built for 88.2, for both versions (asked 2026-12-22). `UPSTREAM_VERSION` stays
+the newest release merged.
+
+Before merging `dev`, look at two things:
+
+- **`targets/f7/api_symbols.csv`.** A new major version (89.x) stops every
+  installed app and the catalog's builds from loading. Wait for the release then.
+- **Structs and enum values that apps compile in.** The API version does not
+  show that either changed, so an app built before still loads and then goes
+  wrong. Between 88.2 and 88.5:
+  - `NfcProtocol` got two protocols before its end markers, so
+    `NfcProtocolInvalid` went from 13 to 15. **The catalog's NFC Magic (1.15)
+    compares with 13 and crashes the Flipper** when it wipes or writes a Gen2
+    or plain MIFARE Classic card. Of the catalog's 43 NFC apps only one other
+    compares with it, and that one is safe. `LFRFIDProtocolMax` moved too (24
+    to 26); the catalog's RFID apps were not looked at.
+  - Fields moved in `GapConfig` (`gap.h`) and in `FelicaSystem`, `FelicaArea`
+    and `FelicaService` (`felica.h`): an app that brings its own Bluetooth
+    profile or reads FeliCa Standard data needs a build made for 88.5.
+
+  The apps in our update package are built for this firmware: install the
+  package, not the firmware alone. Compare the types of the two release builds
+  (the `.elf` files' debug information) before the next such merge.
+
+Releases fork from `dev`, so merges of either stay three-way. 1.5.1 merged with
+zero conflicts, `dev` with one: a workflow change that 1.5.1 already carried.
 
 ### Ecosystem survey: what the reference firmwares actually add
 
