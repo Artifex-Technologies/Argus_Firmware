@@ -87,10 +87,13 @@ static int32_t region_load_file(void* context) {
 
         FuriHalRegion* region = pb_region.bands.arg;
 
-        memcpy(
-            region->country_code,
-            pb_region.country_code->bytes,
-            MIN(pb_region.country_code->size, sizeof(region->country_code) - 1));
+        // the country is optional in the file: without one the name stays empty
+        if(pb_region.country_code) {
+            memcpy(
+                region->country_code,
+                pb_region.country_code->bytes,
+                MIN(pb_region.country_code->size, sizeof(region->country_code) - 1));
+        }
 
         furi_hal_region_set(region);
 
